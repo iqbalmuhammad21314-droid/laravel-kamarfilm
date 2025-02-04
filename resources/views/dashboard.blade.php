@@ -1,13 +1,23 @@
 <x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 dark:text-gray-200 leading-tight">
-            {{ __('Dashboard') }}
-        </h2>
-    </x-slot>
+    <div class="relative w-full h-[500px] bg-black">
+        <div class="absolute inset-0">
+            <img src="https://image.tmdb.org/t/p/original{{ $movies['results'][0]['backdrop_path'] ?? '' }}" 
+                alt="Featured Movie" class="w-full h-full object-cover opacity-50">
+        </div>
+        <div class="absolute inset-0 flex flex-col justify-center items-center text-center px-4">
+            <h1 class="text-5xl font-bold text-white drop-shadow-lg">The Best Streaming Experience</h1>
+            <p class="text-lg text-gray-300 max-w-2xl mt-4">
+                Discover the latest blockbuster movies, classic favorites, and exclusive shows on demand.
+            </p>
+            <a href="{{ url('/popular') }}" class="mt-6 px-6 py-3 bg-red-600 text-white text-lg font-semibold rounded-lg shadow-lg hover:bg-red-700 transition duration-200">
+                Start Watching Now
+            </a>
+        </div>
+    </div>
 
     <div class="py-12">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <h1 class="text-4xl font-semibold text-center mb-8 text-black">Popular Movies</h1>
+            <h1 class="text-4xl font-semibold text-center mb-8 text-white">Popular Movies</h1>
             
             @if (!empty($movies['results']))
                 <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
