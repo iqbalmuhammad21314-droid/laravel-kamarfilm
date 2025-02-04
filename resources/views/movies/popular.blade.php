@@ -134,7 +134,7 @@
     </div>
                     
                 <div class="flex space-x-6 overflow-x-auto scrollbar-hide">
-            @foreach(['Action', 'Adventure', 'Comedy', 'Drama'] as $genre)
+            @foreach(['Action', 'Adventure', 'Comedy', 'Drama', 'semi',] as $genre)
                 <div class="w-64 bg-transparent p-4 rounded-lg">
                     <h3 class="text-lg font-semibold mb-2">{{ $genre }}</h3>
                     <div class="space-y-2">
@@ -145,13 +145,138 @@
                         <div class="relative w-full h-32 bg-gray-300 rounded-lg flex items-center justify-center">
                             <p class="text-gray-400">Movie 2</p>
                         </div>
+                        
                     </div>
                 </div>
             @endforeach
                             
                         </div>
             </div>
-
         </div>
+        <div class="col-span-12 items-center">
+
+                <div class="bg-blue-400 rounded-lg  dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg p-full px-12  ">
+                <div class="font-semibold text-xl p-5">
+                    New Realeases
+                </div>
+                <div class="flex gap-1">
+                             <div class="w-3 h-2 bg-red-600 rounded-full "></div> <!-- Aktif -->
+                            <div class="w-3 h-2 bg-gray-700 rounded-full"></div>
+                            <div class="w-3 h-2 bg-gray-700 rounded-full"></div>
     </div>
+                    
+                <div class="flex space-x-6 overflow-x-auto scrollbar-hide">
+            @foreach(['Action', 'Adventure', 'Comedy', 'Drama', 'semi',] as $genre)
+                <div class="w-64 bg-transparent p-4 rounded-lg">
+                    <h3 class="text-lg font-semibold mb-2">{{ $genre }}</h3>
+                    <div class="space-y-2">
+                        <div class="relative w-full h-32 bg-gray-200 rounded-lg flex items-center justify-center">
+                            <span class="absolute top-2 left-2 bg-red-600 text-white text-xs px-2 py-1 rounded">Top 10 In</span>
+                            <p class="text-gray-400">Movie 1</p>
+                        </div>
+                        <div class="relative w-full h-32 bg-gray-300 rounded-lg flex items-center justify-center">
+                            <p class="text-gray-400">Movie 2</p>
+                        </div>
+                        
+                    </div>
+                </div>
+            @endforeach          
+                        </div>
+            </div>
+            </div>
+        <div class="col-span-12 items-center">
+
+                <div class="bg-blue-400 rounded-lg  dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg p-full px-12  ">
+                <div class="font-semibold text-xl p-5">
+                    Trending Now
+                </div>
+                <div class="flex gap-1">
+                             <div class="w-3 h-2 bg-red-600 rounded-full "></div> <!-- Aktif -->
+                            <div class="w-3 h-2 bg-gray-700 rounded-full"></div>
+                            <div class="w-3 h-2 bg-gray-700 rounded-full"></div>
+    </div>
+                    
+                <div class="flex space-x-6 overflow-x-auto scrollbar-hide">
+            @foreach(['Action', 'Adventure', 'Comedy', 'Drama', 'semi',] as $genre)
+                <div class="w-64 bg-transparent p-4 rounded-lg">
+                    <h3 class="text-lg font-semibold mb-2">{{ $genre }}</h3>
+                    <div class="space-y-2">
+                        <div class="relative w-full h-32 bg-gray-200 rounded-lg flex items-center justify-center">
+                            <span class="absolute top-2 left-2 bg-red-600 text-white text-xs px-2 py-1 rounded">Top 10 In</span>
+                            <p class="text-gray-400">Movie 1</p>
+                        </div>
+                        <div class="relative w-full h-32 bg-gray-300 rounded-lg flex items-center justify-center">
+                            <p class="text-gray-400">Movie 2</p>
+                        </div>  
+                    </div>
+                </div>
+            @endforeach
+                            
+                        </div>
+            </div>
+        </div>
+        <div class="col-span-12 items-center">
+
+                <div class="bg-blue-400 rounded-lg  dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg p-full px-12  ">
+                <div class="font-semibold text-xl p-5">
+                    Must - Watch Movies
+                </div>
+                <div class="flex gap-1">
+                             <div class="w-3 h-2 bg-red-600 rounded-full "></div> <!-- Aktif -->
+                            <div class="w-3 h-2 bg-gray-700 rounded-full"></div>
+                            <div class="w-3 h-2 bg-gray-700 rounded-full"></div>
+    </div>
+                    
+                <div class="flex space-x-6 overflow-x-auto scrollbar-hide">
+            @foreach(['Action', 'Adventure', 'Comedy', 'Drama', 'semi',] as $genre)
+                <div class="w-64 bg-transparent p-4 rounded-lg">
+                    <h3 class="text-lg font-semibold mb-2">{{ $genre }}</h3>
+                    <div class="space-y-2">
+                        <div class="relative w-full h-32 bg-gray-200 rounded-lg flex items-center justify-center">
+                            <span class="absolute top-2 left-2 bg-red-600 text-white text-xs px-2 py-1 rounded">Top 10 In</span>
+                            <p class="text-gray-400">Movie 1</p>
+                        </div>
+                        <div class="relative w-full h-32 bg-gray-300 rounded-lg flex items-center justify-center">
+                            <p class="text-gray-400">Movie 2</p>
+                        </div>
+                        
+                    </div>
+                </div>
+            @endforeach          
+                        </div>
+            </div>
+        </div>
+        <div class="col-span-12 items-center">
+
+                <div class="bg-blue-400 rounded-lg  dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg p-full px-12  ">
+                <div class="font-semibold text-xl p-5">
+                    Must Watch Show 
+                </div>
+                <div class="flex gap-1">
+                             <div class="w-3 h-2 bg-red-600 rounded-full "></div> <!-- Aktif -->
+                            <div class="w-3 h-2 bg-gray-700 rounded-full"></div>
+                            <div class="w-3 h-2 bg-gray-700 rounded-full"></div>
+                            </div>     
+                <div class="flex space-x-6 overflow-x-auto scrollbar-hide">
+            @foreach(['Action', 'Adventure', 'Comedy', 'Drama', 'semi',] as $genre)
+                <div class="w-64 bg-transparent p-4 rounded-lg">
+                    <h3 class="text-lg font-semibold mb-2">{{ $genre }}</h3>
+                    <div class="space-y-2">
+                        <div class="relative w-full h-32 bg-gray-200 rounded-lg flex items-center justify-center">
+                            <span class="absolute top-2 left-2 bg-red-600 text-white text-xs px-2 py-1 rounded">Top 10 In</span>
+                            <p class="text-gray-400">Movie 1</p>
+                        </div>
+                        <div class="relative w-full h-32 bg-gray-300 rounded-lg flex items-center justify-center">
+                            <p class="text-gray-400">Movie 2</p>
+                        </div> 
+                    </div>
+                </div>
+            @endforeach                
+                </div>
+            </div>   
+        </div>
+        </div>
+
+    </div>
+
 </x-app-layout>
