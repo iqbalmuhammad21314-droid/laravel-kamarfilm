@@ -53,12 +53,17 @@
             </div>
 
             <!-- Konten Film -->
-            <div class="col-span-12 md:col-span-9">
+            <div class="col-span-12 md:col-span-9 ">
                 <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg">
                     <div class="p-6 text-gray-900 dark:text-gray-100">
                         
                         <!-- Carousel Film Trending -->
                         <div class="relative">
+                        <div class="flex items-end gap-1">
+                             <div class="w-3 h-2 bg-red-600 rounded-full"></div> <!-- Aktif -->
+                            <div class="w-3 h-2 bg-gray-700 rounded-full"></div>
+                            <div class="w-3 h-2 bg-gray-700 rounded-full"></div>
+    </div>
                             <h3 class="text-lg font-semibold mb-4">Trending Movies</h3>
                             <div class="overflow-x-auto flex space-x-5 scrollbar-hide snap-x snap-mandatory">
                                 @if(isset($topRatedMovies) && count($topRatedMovies) > 0) 
@@ -77,10 +82,74 @@
                                     <p class="text-red-500">No trending movies available at the moment.</p>
                                 @endif
                             </div>
+                            
                         </div>
-                        
                     </div>
                 </div>
+                
+                
+            </div>
+            <div class="col-span-12 items-center">
+
+                <div class="bg-blue-400 rounded-lg  dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg p-full px-12  ">
+                <div class="font-semibold text-xl p-5">
+                    Our Genres
+                </div>
+                <div class="flex gap-1">
+                             <div class="w-3 h-2 bg-red-600 rounded-full "></div> <!-- Aktif -->
+                            <div class="w-3 h-2 bg-gray-700 rounded-full"></div>
+                            <div class="w-3 h-2 bg-gray-700 rounded-full"></div>
+    </div>
+                    
+                <div class="flex space-x-6 overflow-x-auto scrollbar-hide">
+            @foreach(['Action', 'Adventure', 'Comedy', 'Drama'] as $genre)
+                <div class="w-64 bg-transparent p-4 rounded-lg">
+                    <h3 class="text-lg font-semibold mb-2">{{ $genre }}</h3>
+                    <div class="space-y-2">
+                        <div class="relative w-full h-32 bg-gray-200 rounded-lg flex items-center justify-center">
+                            <span class="absolute top-2 left-2 bg-red-600 text-white text-xs px-2 py-1 rounded">Top 10 In</span>
+                            <p class="text-gray-400">Movie 1</p>
+                        </div>
+                        <div class="relative w-full h-32 bg-gray-300 rounded-lg flex items-center justify-center">
+                            <p class="text-gray-400">Movie 2</p>
+                        </div>
+                    </div>
+                </div>
+            @endforeach
+                            
+                        </div>
+            </div>
+
+        </div>
+        <div class="col-span-12 items-center">
+
+                <div class="bg-blue-400 rounded-lg  dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg p-full px-12  ">
+                <div class="font-semibold text-xl p-5">
+                    Popular Top 10 In Genres
+                </div>
+                <div class="flex gap-1">
+                             <div class="w-3 h-2 bg-red-600 rounded-full "></div> <!-- Aktif -->
+                            <div class="w-3 h-2 bg-gray-700 rounded-full"></div>
+                            <div class="w-3 h-2 bg-gray-700 rounded-full"></div>
+    </div>
+                    
+                <div class="flex space-x-6 overflow-x-auto scrollbar-hide">
+            @foreach(['Action', 'Adventure', 'Comedy', 'Drama'] as $genre)
+                <div class="w-64 bg-transparent p-4 rounded-lg">
+                    <h3 class="text-lg font-semibold mb-2">{{ $genre }}</h3>
+                    <div class="space-y-2">
+                        <div class="relative w-full h-32 bg-gray-200 rounded-lg flex items-center justify-center">
+                            <span class="absolute top-2 left-2 bg-red-600 text-white text-xs px-2 py-1 rounded">Top 10 In</span>
+                            <p class="text-gray-400">Movie 1</p>
+                        </div>
+                        <div class="relative w-full h-32 bg-gray-300 rounded-lg flex items-center justify-center">
+                            <p class="text-gray-400">Movie 2</p>
+                        </div>
+                    </div>
+                </div>
+            @endforeach
+                            
+                        </div>
             </div>
 
         </div>
