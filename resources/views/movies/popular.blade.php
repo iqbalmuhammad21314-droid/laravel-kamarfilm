@@ -134,7 +134,7 @@
     </div>
                     
                 <div class="flex space-x-6 overflow-x-auto scrollbar-hide">
-            @foreach(['Action', 'Adventure', 'Comedy', 'Drama', 'semi', 'horor'] as $genre)
+            @foreach(['Action', 'Adventure', 'Comedy', 'Drama', 'semi',] as $genre)
                 <div class="w-64 bg-transparent p-4 rounded-lg">
                     <h3 class="text-lg font-semibold mb-2">{{ $genre }}</h3>
                     <div class="space-y-2">
