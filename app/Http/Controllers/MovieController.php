@@ -51,5 +51,22 @@ class MovieController extends Controller
         return view('movies.search', compact('movies', 'query'));
     }
 
-
+    public function show()
+    {
+        // Data untuk tampilan
+        $cast = [
+            ['name' => 'Actor 1', 'image' => '/images/actor1.jpg'],
+            ['name' => 'Actor 2', 'image' => '/images/actor2.jpg'],
+            ['name' => 'Actor 3', 'image' => '/images/actor3.jpg'],
+        ];
+    
+        $reviews = [
+            ['name' => 'John Doe', 'location' => 'USA', 'content' => 'Amazing movie!', 'rating' => 5],
+            ['name' => 'Jane Smith', 'location' => 'India', 'content' => 'Loved the action scenes!', 'rating' => 4],
+            ['name' => 'Mark Lee', 'location' => 'UK', 'content' => 'Great storytelling and performances.', 'rating' => 5],
+        ];
+    
+        return view('movies.openpage', compact('cast', 'reviews'));
+    }
+    
 }
