@@ -1,282 +1,105 @@
 <x-app-layout>
     @section('title', 'Popular Movies')
 
-    <div class="py-12">
-        <div class="max-w-9xl mx-auto sm:px-6 lg:px-8 grid grid-cols-12 gap-6">
-            
-            <!-- Sidebar Filter & Sort -->
-            <div class="col-span-15 md:col-span-3 bg-white dark:bg-gray-800 p-4 rounded-lg shadow-md">
-                <h3 class="font-semibold text-white text-lg mb-4">Filter & Sort</h3>
-                <!-- Form untuk Filtering & Sorting -->
-                <form action="{{ route('movies.search') }}" method="GET" class="space-y-4">
-                    <label class="block">
-                        <span class="text-gray-700 dark:text-gray-200">Search:</span>
-                        <input type="text" name="query" placeholder="Search movie..." class="mt-1 block w-full border rounded p-2 text-black">
-                    </label>
-
-                    <label class="block">
-                        <span class="text-gray-700 dark:text-gray-200">Country:</span>
-                        <select name="certification_country" class="mt-1 block w-full border rounded p-2 text-black">
-                            <option value="">All Countries</option>
-                            <option value="US">United States</option>
-                            <option value="GB">United Kingdom</option>
-                        </select>
-                    </label>
-
-                    <label class="block">
-                        <span class="text-gray-700 dark:text-gray-200">Rating:</span>
-                        <select name="certification" class="mt-1 block w-full border rounded p-2 text-black">
-                            <option value="">All Ratings</option>
-                            <option value="G">G</option>
-                            <option value="PG">PG</option>
-                            <option value="PG-13">PG-13</option>
-                            <option value="R">R</option>
-                        </select>
-                    </label>
-
-                    <label class="inline-flex items-center">
-                        <input type="checkbox" name="include_adult" value="true" class="mr-2"> 
-                        <span class="text-gray-700 dark:text-gray-200">Include Adult</span>
-                    </label>
-
-                    <label class="block">
-                        <span class="text-gray-700 dark:text-gray-200">Sort By:</span>
-                        <select name="sort_by" class="mt-1 block w-full border rounded p-2 text-black">
-                            <option value="popularity.desc">Popularity</option>
-                            <option value="vote_average.desc">Rating</option>
-                            <option value="release_date.desc">Release Date</option>
-                        </select>
-                    </label>
-
-                    <button type="submit" class="w-full bg-blue-500 text-white px-4 py-2 rounded">Apply Filters</button>
-                </form>
-            </div>
-
-            <!-- Konten Film -->
-            <div class="col-span-12 md:col-span-9 ">
-                <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg">
-                    <div class="p-6 text-gray-900 dark:text-gray-100">
-                        
-                        <!-- Carousel Film Trending -->
-                        <div class="relative">
-                        <div class="flex items-end gap-1">
-                             <div class="w-3 h-2 bg-red-600 rounded-full"></div> <!-- Aktif -->
-                            <div class="w-3 h-2 bg-gray-700 rounded-full"></div>
-                            <div class="w-3 h-2 bg-gray-700 rounded-full"></div>
-    </div>
-                            <h3 class="text-lg font-semibold mb-4">Trending Movies</h3>
-                            <div class="overflow-x-auto flex space-x-5 scrollbar-hide snap-x snap-mandatory">
-                                @if(isset($topRatedMovies) && count($topRatedMovies) > 0) 
-                                    @foreach ($topRatedMovies as $movie)
-                                        <div class="min-w-[200px] bg-gray-700 text-white rounded-lg shadow-md overflow-hidden snap-start">
-                                            <img src="https://image.tmdb.org/t/p/w200/{{ $movie['poster_path'] ?? '' }}" 
-                                                alt="{{ $movie['title'] ?? 'No Title' }}" class="w-full h-64 object-cover">
-                                            <div class="p-4">
-                                                <h4 class="font-bold text-md truncate">{{ $movie['title'] ?? 'Unknown Title' }}</h4>
-                                                <p class="text-sm text-gray-300">Release: {{ $movie['release_date'] ?? 'Unknown' }}</p>
-                                                <p class="text-sm text-yellow-400">Rating: {{ $movie['vote_average'] ?? 'N/A' }}</p>
-                                            </div>
-                                        </div>
-                                    @endforeach
-                                @else
-                                    <p class="text-red-500">No trending movies available at the moment.</p>
-                                @endif
+    <div class="py-12 bg-black text-white">
+        {{-- -----------Trending movies------------- --}}
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 pt-12">
+            <h2 class="text-3xl font-bold mb-6">Trending Now</h2>
+            <div x-data="{ scrollAmount: 300 }" class="relative">
+                <div class="flex space-x-6 overflow-x-auto scrollbar-hide snap-x snap-mandatory" x-ref="scrollContainer">
+                    @foreach($trendingMovies as $movie)
+                        <div class="w-52 bg-gray-900 rounded-lg p-4 shadow-md snap-start flex-shrink-0">
+                            <div class="relative w-full h-72 bg-gray-700 rounded-lg overflow-hidden">
+                                <img src="https://image.tmdb.org/t/p/w300/{{ $movie['poster_path'] ?? '' }}" 
+                                    alt="{{ $movie['title'] ?? 'Unknown Title' }}" class="w-full h-full object-cover object-center">
+                                <div class="absolute bottom-0 left-0 right-0 bg-black bg-opacity-50 p-2 text-sm text-white">
+                                    <p class="truncate">{{ $movie['title'] ?? 'Unknown Title' }}</p>
+                                </div>
                             </div>
-                            
+                            <div class="mt-3 text-sm text-gray-300">
+                                <div class="flex items-center justify-between">
+                                    <span>{{ $movie['runtime'] ?? 'N/A' }} min</span>
+                                    <span><i class="fas fa-eye"></i> {{ $movie['popularity'] ?? '0' }}</span>
+                                </div>
+                            </div>
                         </div>
-                    </div>
+                    @endforeach
                 </div>
-                
-                
-            </div>
-            <div class="col-span-12 items-center">
-
-                <div class="bg-blue-400 rounded-lg  dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg p-full px-12  ">
-                <div class="font-semibold text-xl p-5">
-                    Our Genres
+                <!-- Navigation Controls -->
+                <div class="absolute top-1/2 transform -translate-y-1/2 w-full flex justify-between px-4">
+                    <button @click="$refs.scrollContainer.scrollBy({ left: -scrollAmount, behavior: 'smooth' })"
+                            class="bg-gray-800 p-2 rounded-full shadow-md text-white">&larr;</button>
+                    <button @click="$refs.scrollContainer.scrollBy({ left: scrollAmount, behavior: 'smooth' })"
+                                    class="bg-gray-800 p-2 rounded-full shadow-md text-white">&rarr;</button>
                 </div>
-                <div class="flex gap-1">
-                             <div class="w-3 h-2 bg-red-600 rounded-full "></div> <!-- Aktif -->
-                            <div class="w-3 h-2 bg-gray-700 rounded-full"></div>
-                            <div class="w-3 h-2 bg-gray-700 rounded-full"></div>
-    </div>
-                    
-                <div class="flex space-x-6 overflow-x-auto scrollbar-hide">
-            @foreach(['Action', 'Adventure', 'Comedy', 'Drama'] as $genre)
-                <div class="w-64 bg-transparent p-4 rounded-lg">
-                    <h3 class="text-lg font-semibold mb-2">{{ $genre }}</h3>
-                    <div class="space-y-2">
-                        <div class="relative w-full h-32 bg-gray-200 rounded-lg flex items-center justify-center">
-                            <span class="absolute top-2 left-2 bg-red-600 text-white text-xs px-2 py-1 rounded">Top 10 In</span>
-                            <p class="text-gray-400">Movie 1</p>
-                        </div>
-                        <div class="relative w-full h-32 bg-gray-300 rounded-lg flex items-center justify-center">
-                            <p class="text-gray-400">Movie 2</p>
-                        </div>
-                    </div>
-                </div>
-            @endforeach
-                            
-                        </div>
-            </div>
-
-        </div>
-        <div class="col-span-12 items-center">
-
-                <div class="bg-blue-400 rounded-lg  dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg p-full px-12  ">
-                <div class="font-semibold text-xl p-5">
-                    Popular Top 10 In Genres
-                </div>
-                <div class="flex gap-1">
-                             <div class="w-3 h-2 bg-red-600 rounded-full "></div> <!-- Aktif -->
-                            <div class="w-3 h-2 bg-gray-700 rounded-full"></div>
-                            <div class="w-3 h-2 bg-gray-700 rounded-full"></div>
-    </div>
-                    
-                <div class="flex space-x-6 overflow-x-auto scrollbar-hide">
-            @foreach(['Action', 'Adventure', 'Comedy', 'Drama', 'semi',] as $genre)
-                <div class="w-64 bg-transparent p-4 rounded-lg">
-                    <h3 class="text-lg font-semibold mb-2">{{ $genre }}</h3>
-                    <div class="space-y-2">
-                        <div class="relative w-full h-32 bg-gray-200 rounded-lg flex items-center justify-center">
-                            <span class="absolute top-2 left-2 bg-red-600 text-white text-xs px-2 py-1 rounded">Top 10 In</span>
-                            <p class="text-gray-400">Movie 1</p>
-                        </div>
-                        <div class="relative w-full h-32 bg-gray-300 rounded-lg flex items-center justify-center">
-                            <p class="text-gray-400">Movie 2</p>
-                        </div>
-                        
-                    </div>
-                </div>
-            @endforeach
-                            
-                        </div>
             </div>
         </div>
-        <div class="col-span-12 items-center">
-
-                <div class="bg-blue-400 rounded-lg  dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg p-full px-12  ">
-                <div class="font-semibold text-xl p-5">
-                    New Realeases
+        {{-- -----OUR GENRE BOSS------- --}}
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 pt-12">
+            <h2 class="text-3xl font-bold mb-6">Our Genres</h2>
+            <div x-data="{ scrollAmount: 300 }" class="relative">
+                <div class="flex space-x-6 overflow-x-auto scrollbar-hide snap-x snap-mandatory" x-ref="scrollContainer">
+                    @foreach($moviesByGenre as $genre => $movies)
+                        <div class="w-64 min-w-[16rem] bg-gray-900 rounded-lg p-4 shadow-md snap-start">
+                            <div class="grid grid-cols-2 gap-2 mb-3">
+                                @foreach($movies as $index => $movie)
+                                    @if($index < 4)
+                                        <div class="relative w-full h-40 bg-gray-700 rounded-lg overflow-hidden">
+                                            <img src="https://image.tmdb.org/t/p/w200/{{ $movie['poster_path'] ?? '' }}" 
+                                                alt="{{ $movie['title'] ?? 'Unknown Title' }}" class="w-full h-full object-cover">
+                                        </div>
+                                    @endif
+                                @endforeach
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <h3 class="text-lg font-semibold">{{ $genre }}</h3>
+                                <a href="#" class="text-red-500">&rarr;</a>
+                            </div>
+                        </div>
+                    @endforeach
                 </div>
-                <div class="flex gap-1">
-                             <div class="w-3 h-2 bg-red-600 rounded-full "></div> <!-- Aktif -->
-                            <div class="w-3 h-2 bg-gray-700 rounded-full"></div>
-                            <div class="w-3 h-2 bg-gray-700 rounded-full"></div>
-    </div>
-                    
-                <div class="flex space-x-6 overflow-x-auto scrollbar-hide">
-            @foreach(['Action', 'Adventure', 'Comedy', 'Drama', 'semi',] as $genre)
-                <div class="w-64 bg-transparent p-4 rounded-lg">
-                    <h3 class="text-lg font-semibold mb-2">{{ $genre }}</h3>
-                    <div class="space-y-2">
-                        <div class="relative w-full h-32 bg-gray-200 rounded-lg flex items-center justify-center">
-                            <span class="absolute top-2 left-2 bg-red-600 text-white text-xs px-2 py-1 rounded">Top 10 In</span>
-                            <p class="text-gray-400">Movie 1</p>
-                        </div>
-                        <div class="relative w-full h-32 bg-gray-300 rounded-lg flex items-center justify-center">
-                            <p class="text-gray-400">Movie 2</p>
-                        </div>
-                        
-                    </div>
+                <!-- Navigation Controls -->
+                <div class="absolute top-1/2 transform -translate-y-1/2 w-full flex justify-between px-4">
+                    <button @click="$refs.scrollContainer.scrollBy({ left: -scrollAmount, behavior: 'smooth' })"
+                            class="bg-gray-800 p-2 rounded-full shadow-md text-white">&larr;</button>
+                    <button @click="$refs.scrollContainer.scrollBy({ left: scrollAmount, behavior: 'smooth' })"
+                            class="bg-gray-800 p-2 rounded-full shadow-md text-white">&rarr;</button>
                 </div>
-            @endforeach          
-                        </div>
-            </div>
-            </div>
-        <div class="col-span-12 items-center">
-
-                <div class="bg-blue-400 rounded-lg  dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg p-full px-12  ">
-                <div class="font-semibold text-xl p-5">
-                    Trending Now
-                </div>
-                <div class="flex gap-1">
-                             <div class="w-3 h-2 bg-red-600 rounded-full "></div> <!-- Aktif -->
-                            <div class="w-3 h-2 bg-gray-700 rounded-full"></div>
-                            <div class="w-3 h-2 bg-gray-700 rounded-full"></div>
-    </div>
-                    
-                <div class="flex space-x-6 overflow-x-auto scrollbar-hide">
-            @foreach(['Action', 'Adventure', 'Comedy', 'Drama', 'semi',] as $genre)
-                <div class="w-64 bg-transparent p-4 rounded-lg">
-                    <h3 class="text-lg font-semibold mb-2">{{ $genre }}</h3>
-                    <div class="space-y-2">
-                        <div class="relative w-full h-32 bg-gray-200 rounded-lg flex items-center justify-center">
-                            <span class="absolute top-2 left-2 bg-red-600 text-white text-xs px-2 py-1 rounded">Top 10 In</span>
-                            <p class="text-gray-400">Movie 1</p>
-                        </div>
-                        <div class="relative w-full h-32 bg-gray-300 rounded-lg flex items-center justify-center">
-                            <p class="text-gray-400">Movie 2</p>
-                        </div>  
-                    </div>
-                </div>
-            @endforeach
-                            
-                        </div>
             </div>
         </div>
-        <div class="col-span-12 items-center">
-
-                <div class="bg-blue-400 rounded-lg  dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg p-full px-12  ">
-                <div class="font-semibold text-xl p-5">
-                    Must - Watch Movies
+        
+        {{-- -----------Must-Watch Movies------------- --}}
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 pt-12">
+            <h2 class="text-3xl font-bold mb-6">Must-Watch Movies</h2>
+            <div x-data="{ scrollAmount: 300 }" class="relative">
+                <div class="flex space-x-6 overflow-x-auto scrollbar-hide snap-x snap-mandatory" x-ref="scrollContainer">
+                    @foreach($mustWatchMovies as $movie)
+                        <div class="w-52 bg-gray-900 rounded-lg p-4 shadow-md snap-start flex-shrink-0">
+                            <div class="relative w-full h-72 bg-gray-700 rounded-lg overflow-hidden">
+                                <img src="https://image.tmdb.org/t/p/w300/{{ $movie['poster_path'] ?? '' }}" 
+                                    alt="{{ $movie['title'] ?? 'Unknown Title' }}" class="w-full h-full object-cover object-center">
+                                <div class="absolute bottom-0 left-0 right-0 bg-black bg-opacity-50 p-2 text-sm text-white">
+                                    <p class="truncate">{{ $movie['title'] ?? 'Unknown Title' }}</p>
+                                </div>
+                            </div>
+                            <div class="mt-3 text-sm text-gray-300">
+                                <div class="flex items-center justify-between">
+                                    <span>{{ $movie['runtime'] ?? 'N/A' }} min</span>
+                                    <span><i class="fas fa-star text-yellow-500"></i> {{ number_format($movie['vote_average'], 1) }}</span>
+                                </div>
+                            </div>
+                        </div>
+                    @endforeach
                 </div>
-                <div class="flex gap-1">
-                             <div class="w-3 h-2 bg-red-600 rounded-full "></div> <!-- Aktif -->
-                            <div class="w-3 h-2 bg-gray-700 rounded-full"></div>
-                            <div class="w-3 h-2 bg-gray-700 rounded-full"></div>
-    </div>
-                    
-                <div class="flex space-x-6 overflow-x-auto scrollbar-hide">
-            @foreach(['Action', 'Adventure', 'Comedy', 'Drama', 'semi',] as $genre)
-                <div class="w-64 bg-transparent p-4 rounded-lg">
-                    <h3 class="text-lg font-semibold mb-2">{{ $genre }}</h3>
-                    <div class="space-y-2">
-                        <div class="relative w-full h-32 bg-gray-200 rounded-lg flex items-center justify-center">
-                            <span class="absolute top-2 left-2 bg-red-600 text-white text-xs px-2 py-1 rounded">Top 10 In</span>
-                            <p class="text-gray-400">Movie 1</p>
-                        </div>
-                        <div class="relative w-full h-32 bg-gray-300 rounded-lg flex items-center justify-center">
-                            <p class="text-gray-400">Movie 2</p>
-                        </div>
-                        
-                    </div>
+                <!-- Navigation Controls -->
+                <div class="absolute top-1/2 transform -translate-y-1/2 w-full flex justify-between px-4">
+                    <button @click="$refs.scrollContainer.scrollBy({ left: -scrollAmount, behavior: 'smooth' })"
+                            class="bg-gray-800 p-2 rounded-full shadow-md text-white">&larr;</button>
+                    <button @click="$refs.scrollContainer.scrollBy({ left: scrollAmount, behavior: 'smooth' })"
+                            class="bg-gray-800 p-2 rounded-full shadow-md text-white">&rarr;</button>
                 </div>
-            @endforeach          
-                        </div>
             </div>
-        </div>
-        <div class="col-span-12 items-center">
-
-                <div class="bg-blue-400 rounded-lg  dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg p-full px-12  ">
-                <div class="font-semibold text-xl p-5">
-                    Must Watch Show 
-                </div>
-                <div class="flex gap-1">
-                             <div class="w-3 h-2 bg-red-600 rounded-full "></div> <!-- Aktif -->
-                            <div class="w-3 h-2 bg-gray-700 rounded-full"></div>
-                            <div class="w-3 h-2 bg-gray-700 rounded-full"></div>
-                            </div>     
-                <div class="flex space-x-6 overflow-x-auto scrollbar-hide">
-            @foreach(['Action', 'Adventure', 'Comedy', 'Drama', 'semi',] as $genre)
-                <div class="w-64 bg-transparent p-4 rounded-lg">
-                    <h3 class="text-lg font-semibold mb-2">{{ $genre }}</h3>
-                    <div class="space-y-2">
-                        <div class="relative w-full h-32 bg-gray-200 rounded-lg flex items-center justify-center">
-                            <span class="absolute top-2 left-2 bg-red-600 text-white text-xs px-2 py-1 rounded">Top 10 In</span>
-                            <p class="text-gray-400">Movie 1</p>
-                        </div>
-                        <div class="relative w-full h-32 bg-gray-300 rounded-lg flex items-center justify-center">
-                            <p class="text-gray-400">Movie 2</p>
-                        </div> 
-                    </div>
-                </div>
-            @endforeach                
-                </div>
-            </div>   
-        </div>
         </div>
 
     </div>
-
 </x-app-layout>

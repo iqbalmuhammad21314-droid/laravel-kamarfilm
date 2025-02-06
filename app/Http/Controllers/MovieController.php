@@ -22,27 +22,40 @@ class MovieController extends Controller
         return view('dashboard', compact('movies'));
     }   
 
-    public function showPopularMovies(Request $request)
+    public function showGenreMovies(Request $request)
     {
         $page = $request->input('page', 1); 
-        $topRatedMovies = $this->tmdbService->getPopularMovies($page);
-
-        if (isset($topRatedMovies['error'])) {
-            return view('movies.error', ['message' => $topRatedMovies['error']]);
+        $genres = [
+            'Action' => 28, 'Adventure' => 12, 'Animation' => 16, 'Comedy' => 35,
+            'Crime' => 80, 'Documentary' => 99, 'Drama' => 18, 'Family' => 10751,
+            'Fantasy' => 14, 'History' => 36, 'Horror' => 27, 'Music' => 10402,
+            'Mystery' => 9648, 'Romance' => 10749, 'Science Fiction' => 878,
+            'TV Movie' => 10770, 'Thriller' => 53, 'War' => 10752, 'Western' => 37
+        ];
+    
+        $moviesByGenre = [];
+    
+        foreach ($genres as $genreName => $genreId) {
+            $moviesByGenre[$genreName] = $this->tmdbService->getMoviesByGenre($genreId, 10);
         }
+        
+        
+        $trendingMovies = $this->tmdbService->getTrendingMovies($page)['results'] ?? [];
+        
+        $mustWatchMovies = $this->tmdbService->getTopRatedMovies($page)['results'] ?? [];
 
-        return view('movies.popular', compact('topRatedMovies'));
+        return view('movies.popular', compact('moviesByGenre', 'trendingMovies', 'mustWatchMovies'));
     }
 
     public function searchMovies(Request $request)
     {
         $query = $request->input('query'); 
-        $page = $request->input('page', 1); 
+        // $page = $request->input('page', 1); 
         $certificationCountry = $request->input('certification_country'); 
         $certification = $request->input('certification'); 
         $includeAdult = $request->input('include_adult', false); 
     
-        $movies = $this->tmdbService->searchMovies($query, $page, $certificationCountry, $certification, $includeAdult);
+        $movies = $this->tmdbService->searchMovies($query, $certificationCountry, $certification, $includeAdult);
 
         if (isset($movies['error'])) {
             return view('movies.error', ['message' => $movies['error']]);
@@ -50,23 +63,4 @@ class MovieController extends Controller
     
         return view('movies.search', compact('movies', 'query'));
     }
-
-    public function show()
-    {
-        // Data untuk tampilan
-        $cast = [
-            ['name' => 'Actor 1', 'image' => '/images/actor1.jpg'],
-            ['name' => 'Actor 2', 'image' => '/images/actor2.jpg'],
-            ['name' => 'Actor 3', 'image' => '/images/actor3.jpg'],
-        ];
-    
-        $reviews = [
-            ['name' => 'John Doe', 'location' => 'USA', 'content' => 'Amazing movie!', 'rating' => 5],
-            ['name' => 'Jane Smith', 'location' => 'India', 'content' => 'Loved the action scenes!', 'rating' => 4],
-            ['name' => 'Mark Lee', 'location' => 'UK', 'content' => 'Great storytelling and performances.', 'rating' => 5],
-        ];
-    
-        return view('movies.openpage', compact('cast', 'reviews'));
-    }
-    
 }

@@ -6,7 +6,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Redirect;
-use Illuminate\Support\Facades\Storage; // Pastikan untuk mengimpor Storage
+use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
 class ProfileController extends Controller
@@ -59,7 +59,6 @@ class ProfileController extends Controller
         return Redirect::route('profile.edit')->with('status', 'profile-updated');
     }
 
-
     /**
      * Delete the user's account.
      */
@@ -71,10 +70,13 @@ class ProfileController extends Controller
 
         $user = $request->user();
 
+        // Logout user setelah menghapus akun
         Auth::logout();
 
+        // Hapus user dari database
         $user->delete();
 
+        // Invalidasi session
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 

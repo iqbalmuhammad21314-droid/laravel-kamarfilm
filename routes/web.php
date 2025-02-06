@@ -9,11 +9,11 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-// ✅ Pastikan hanya route ini yang menangani `/dashboard`
 Route::get('/dashboard', [MovieController::class, 'index'])
     ->middleware(['auth', 'verified'])->name('dashboard');
 
-Route::get('/popular', [MovieController::class, 'showPopularMovies'])->name('popular');
+Route::get('/popular', [MovieController::class, 'showGenreMovies'])->name('popular');
+
 Route::get('/movies/search', [MovieController::class, 'searchMovies'])->name('movies.search');
 
 
