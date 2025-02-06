@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Http\Controllers;
 
 use App\Http\Requests\ProfileUpdateRequest;
@@ -7,6 +6,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Redirect;
+use Illuminate\Support\Facades\Storage; // Pastikan mengimpor Storage
 use Illuminate\View\View;
 
 class ProfileController extends Controller
@@ -24,15 +24,37 @@ class ProfileController extends Controller
     /**
      * Update the user's profile information.
      */
-    public function update(ProfileUpdateRequest $request): RedirectResponse
+    public function update(Request $request): RedirectResponse
     {
-        $request->user()->fill($request->validated());
+        // Validasi input
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|max:255',
+            'profile_picture' => 'nullable|image|mimes:jpg,jpeg,png,gif|max:2048', // Validasi file gambar
+        ]);
 
-        if ($request->user()->isDirty('email')) {
-            $request->user()->email_verified_at = null;
+        $user = $request->user();
+
+        // Update nama dan email
+        $user->name = $request->input('name');
+        $user->email = $request->input('email');
+
+        // Jika ada gambar yang di-upload
+        if ($request->hasFile('profile_picture')) {
+            // Hapus foto profil lama jika ada
+            if ($user->profile_picture) {
+                Storage::delete('public/' . $user->profile_picture); // Menghapus foto lama
+            }
+
+            // Simpan foto baru ke storage
+            $path = $request->file('profile_picture')->store('profile_pictures', 'public');
+
+            // Simpan path foto di database
+            $user->profile_picture = $path;
         }
 
-        $request->user()->save();
+        // Simpan perubahan ke database
+        $user->save();
 
         return Redirect::route('profile.edit')->with('status', 'profile-updated');
     }
@@ -48,10 +70,13 @@ class ProfileController extends Controller
 
         $user = $request->user();
 
+        // Logout user setelah menghapus akun
         Auth::logout();
 
+        // Hapus user dari database
         $user->delete();
 
+        // Invalidasi session
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
