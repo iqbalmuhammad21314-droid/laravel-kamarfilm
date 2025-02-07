@@ -15,8 +15,8 @@
         </div>
     </div>
 
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+    <div class="py-12 bg-black">
+        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 bg-black">
             <h1 class="text-4xl font-semibold text-center mb-8 text-white">Popular Movies</h1>
             
             @if (!empty($movies['results']))
