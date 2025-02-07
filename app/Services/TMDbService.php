@@ -75,20 +75,59 @@ class TMDbService
     }
 
     public function getTrendingMovies($page = 1)
-{
-    $response = Http::get("https://api.themoviedb.org/3/trending/movie/day", [
-        'api_key' => $this->apiKey,
-        'language' => 'en-US',
-        'page' => $page,
-    ]);
+    {
+        $response = Http::get("https://api.themoviedb.org/3/trending/movie/day", [
+            'api_key' => $this->apiKey,
+            'language' => 'en-US',
+            'page' => $page,
+        ]);
 
-    if ($response->successful()) {
-        return $response->json();
+        if ($response->successful()) {
+            return $response->json();
+        }
+
+        return [
+            'error' => 'Failed to fetch trending movies from TMDb API. Status code: ' . $response->status(),
+        ];
+    }
+    
+    public function getMovieDetails($movieId)
+    {
+        $response = Http::get("https://api.themoviedb.org/3/movie/{$movieId}", [
+            'api_key' => $this->apiKey,
+            'language' => 'en-US',
+            'append_to_response' => 'credits,videos,images',
+        ]);
+
+        if ($response->successful()) {
+            return $response->json();
+        }
+
+        return [
+            'error' => 'Failed to fetch movie details from TMDb API. Status code: ' . $response->status(),
+        ];
     }
 
-    return [
-        'error' => 'Failed to fetch trending movies from TMDb API. Status code: ' . $response->status(),
-    ];
-}
+    public function getMovieTrailer($movieId)
+    {
+        $response = Http::get("https://api.themoviedb.org/3/movie/{$movieId}/videos", [
+            'api_key' => $this->apiKey,
+            'language' => 'en-US',
+        ]);
     
+        if ($response->successful()) {
+            $videos = $response->json()['results'];
+    
+            // Cari trailer pertama dari YouTube
+            foreach ($videos as $video) {
+                if ($video['type'] === 'Trailer' && $video['site'] === 'YouTube') {
+                    return $video['key']; // Kembalikan YouTube Video ID
+                }
+            }
+        }
+    
+        return null; 
+    }
+    
+
 }

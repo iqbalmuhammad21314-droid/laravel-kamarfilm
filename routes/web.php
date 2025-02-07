@@ -15,6 +15,7 @@ Route::get('/dashboard', [MovieController::class, 'index'])
 Route::get('/popular', [MovieController::class, 'showGenreMovies'])->name('popular');
 
 Route::get('/movies/search', [MovieController::class, 'searchMovies'])->name('movies.search');
+Route::get('/movies/{movieid}', [MovieController::class, 'showMovieDetails'])->name('movies.detail');
 
 
 Route::get('/people', [PeopleController::class, 'index'])->name('people');
@@ -26,6 +27,6 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-Route::get('/movie', [MovieController::class, 'show'])->name('movie.show');
+// Route::get('/movie', [MovieController::class, 'show'])->name('movie.show');
 
 require __DIR__.'/auth.php';

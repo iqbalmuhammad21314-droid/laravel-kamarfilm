@@ -1,17 +1,19 @@
 <?php
-
 namespace App\Http\Controllers;
-use Illuminate\Http\Request;
 
+use Illuminate\Http\Request;
 use App\Services\TMDbService;
+use App\Services\PeopleService;
 
 class MovieController extends Controller
 {
     protected $tmdbService;
+    protected $peopleService;
 
-    public function __construct(TMDbService $tmdbService)
+    public function __construct(TMDbService $tmdbService, PeopleService $peopleService)
     {
         $this->tmdbService = $tmdbService;
+        $this->peopleService = $peopleService; 
     }
 
     public function index(Request $request)
@@ -63,4 +65,26 @@ class MovieController extends Controller
     
         return view('movies.search', compact('movies', 'query'));
     }
+
+    public function showMovieDetails($movieId)
+    {
+        // Mendapatkan detail film
+        $movie = $this->tmdbService->getMovieDetails($movieId);
+    
+        // Jika gagal mendapatkan data film
+        if (isset($movie['error'])) {
+            return view('movies.error', ['message' => $movie['error']]);
+        }
+    
+        // Mendapatkan cast film menggunakan PeopleService
+        $cast = $this->peopleService->getPeopleByMovieId($movieId)['cast'] ?? [];
+    
+        // Mendapatkan trailer dari TMDbService
+        $trailerKey = $this->tmdbService->getMovieTrailer($movieId);
+    
+        // Passing data ke view
+        return view('movies.details', compact('movie', 'cast', 'trailerKey'));
+    }
+    
 }
+
