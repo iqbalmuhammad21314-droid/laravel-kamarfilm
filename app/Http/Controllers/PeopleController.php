@@ -50,4 +50,6 @@ class PeopleController extends Controller
 
         return view('people.movies', compact('movies'));
     }
+
+    
 }

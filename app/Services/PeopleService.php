@@ -11,10 +11,9 @@ class PeopleService
 
     public function __construct()
     {
-        $this->accessToken = env('TMDB_ACCESS_TOKEN'); // Ambil Access Token dari .env
+        $this->accessToken = env('TMDB_ACCESS_TOKEN'); 
     }
 
-    // Method untuk mengambil detail aktor
     public function getPersonDetails($personId)
     {
         $response = Http::withToken($this->accessToken)
@@ -31,7 +30,6 @@ class PeopleService
         ];
     }
 
-    // Method untuk mengambil film yang dimainkan oleh aktor
     public function getPersonMovies($personId)
     {
         $response = Http::withToken($this->accessToken)
@@ -48,7 +46,6 @@ class PeopleService
         ];
     }
 
-    // Method untuk mengambil daftar aktor populer
     public function getPopularPeople($page = 1)
     {
         $response = Http::withToken($this->accessToken)
@@ -66,4 +63,22 @@ class PeopleService
             'error' => 'Failed to fetch popular people. Status code: ' . $response->status(),
         ];
     }
+
+    public function getPeopleByMovieId($movieId)
+    {
+        $response = Http::get("https://api.themoviedb.org/3/movie/{$movieId}/credits", [
+            'api_key' => env('TMDB_API_KEY'),
+            'language' => 'en-US',
+        ]);
+    
+        if ($response->successful()) {
+            return $response->json();
+        }
+    
+        return [
+            'error' => 'Failed to fetch cast from TMDb API. Status code: ' . $response->status(),
+        ];
+    }
+
+
 }

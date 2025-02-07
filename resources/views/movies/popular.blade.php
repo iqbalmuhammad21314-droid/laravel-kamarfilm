@@ -8,7 +8,7 @@
             <div x-data="{ scrollAmount: 300 }" class="relative">
                 <div class="flex space-x-6 overflow-x-auto scrollbar-hide snap-x snap-mandatory" x-ref="scrollContainer">
                     @foreach($trendingMovies as $movie)
-                        <div class="w-52 bg-gray-900 rounded-lg p-4 shadow-md snap-start flex-shrink-0">
+                        <a href="{{ route('movies.detail', $movie['id']) }}" class="w-52 bg-gray-900 rounded-lg p-4 shadow-md snap-start flex-shrink-0 block">
                             <div class="relative w-full h-72 bg-gray-700 rounded-lg overflow-hidden">
                                 <img src="https://image.tmdb.org/t/p/w300/{{ $movie['poster_path'] ?? '' }}" 
                                     alt="{{ $movie['title'] ?? 'Unknown Title' }}" class="w-full h-full object-cover object-center">
@@ -22,7 +22,7 @@
                                     <span><i class="fas fa-eye"></i> {{ $movie['popularity'] ?? '0' }}</span>
                                 </div>
                             </div>
-                        </div>
+                        </a>
                     @endforeach
                 </div>
                 <!-- Navigation Controls -->
@@ -34,6 +34,7 @@
                 </div>
             </div>
         </div>
+        
         {{-- -----OUR GENRE BOSS------- --}}
         <div class="max-w-7xl mx-auto px-6 lg:px-8 pt-12">
             <h2 class="text-3xl font-bold mb-6">Our Genres</h2>
@@ -74,7 +75,7 @@
             <div x-data="{ scrollAmount: 300 }" class="relative">
                 <div class="flex space-x-6 overflow-x-auto scrollbar-hide snap-x snap-mandatory" x-ref="scrollContainer">
                     @foreach($mustWatchMovies as $movie)
-                        <div class="w-52 bg-gray-900 rounded-lg p-4 shadow-md snap-start flex-shrink-0">
+                        <a href="{{ route('movies.detail', $movie['id']) }}" class="w-52 bg-gray-900 rounded-lg p-4 shadow-md snap-start flex-shrink-0 block">
                             <div class="relative w-full h-72 bg-gray-700 rounded-lg overflow-hidden">
                                 <img src="https://image.tmdb.org/t/p/w300/{{ $movie['poster_path'] ?? '' }}" 
                                     alt="{{ $movie['title'] ?? 'Unknown Title' }}" class="w-full h-full object-cover object-center">
@@ -88,7 +89,7 @@
                                     <span><i class="fas fa-star text-yellow-500"></i> {{ number_format($movie['vote_average'], 1) }}</span>
                                 </div>
                             </div>
-                        </div>
+                        </a>
                     @endforeach
                 </div>
                 <!-- Navigation Controls -->
@@ -100,6 +101,5 @@
                 </div>
             </div>
         </div>
-
     </div>
 </x-app-layout>
