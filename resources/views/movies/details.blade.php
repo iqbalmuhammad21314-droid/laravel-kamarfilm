@@ -1,10 +1,7 @@
 <x-app-layout>
     @section('title', $movie['title'])
-
-    <!-- Alpine.js untuk modal trailer -->
     <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
 
-    <!-- Background Banner -->
     <div class="relative w-full h-[500px] bg-black">
         <div class="absolute inset-0">
             <img src="https://image.tmdb.org/t/p/original{{ $movie['backdrop_path'] ?? '' }}" 
@@ -12,7 +9,6 @@
                 class="w-full h-full object-cover opacity-60">
         </div>
     </div>
-
     <div class="bg-black text-white min-h-screen">
         <div class="container mx-auto max-w-7xl p-6">
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -25,23 +21,17 @@
                     <!-- Button Play Now -->
                     <button @click="showTrailer = true" 
                         class="mt-4 w-full bg-red-600 py-2 rounded text-white font-semibold">
-                        ▶ Play Now
+                        Play Now
                     </button>
-
                     <!-- Modal Trailer -->
-                    <div x-show="showTrailer" 
-                        x-data="{ trailerSrc: 'https://www.youtube.com/embed/{{ $trailerKey }}' }"
-                        class="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center p-4 z-50" 
-                        x-cloak>
-                                    
+                    <div x-show="showTrailer" x-data="{ trailerSrc: 'https://www.youtube.com/embed/{{ $trailerKey }}' }"
+                        class="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center p-4 z-50" x-cloak>
                         <div class="bg-gray-900 p-6 rounded-lg shadow-lg max-w-2xl w-full relative">
                             <!-- Tombol Close -->
                             <button @click="showTrailer = false; trailerSrc = ''" 
                                 class="absolute top-2 right-2 text-white text-2xl">
                                 &times;
                             </button>
-                        
-                            <!-- Iframe Trailer -->
                             @if (!empty($trailerKey))
                                 <iframe class="w-full h-64 md:h-96 rounded-lg" 
                                     x-bind:src="trailerSrc"
@@ -52,14 +42,11 @@
                             @endif
                         </div>
                     </div>
-
                 </div>
-                
                 <!-- Movie Details -->
                 <div class="md:col-span-2">
                     <h1 class="text-4xl font-bold">{{ $movie['title'] }}</h1>
                     <p class="mt-4 text-lg">{{ $movie['overview'] }}</p>
-
                     <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div>
                             <h2 class="text-xl font-semibold">Release Date</h2>
@@ -86,7 +73,6 @@
                     </div>
                 </div>
             </div>
-
             <!-- Cast Section -->
             <div class="mt-8">
                 <h2 class="text-2xl font-semibold">Cast</h2>
@@ -94,14 +80,15 @@
                 <div class="relative mt-4">
                     <div id="castCarousel" class="flex gap-4 overflow-x-auto scrollbar-hide p-2">
                         @foreach ($cast as $actor)
-                            <div class="flex flex-col items-center min-w-[100px]">
-                                <div class="w-20 h-20 bg-gray-800 rounded-full overflow-hidden">
-                                    <img src="https://image.tmdb.org/t/p/w200/{{ $actor['profile_path'] ?? 'default.jpg' }}" 
-                                        alt="{{ $actor['name'] }}" class="w-full h-full object-cover">
-                                </div>
-                                <p class="mt-2 text-sm text-center w-20 truncate">{{ $actor['name'] }}</p>
+                        <a href="{{ route('people.details', ['personId' => $actor['id']]) }}" class="flex flex-col items-center min-w-[100px]">
+                            <div class="w-20 h-20 bg-gray-800 rounded-full overflow-hidden">
+                                <img src="https://image.tmdb.org/t/p/w200/{{ $actor['profile_path'] ?? 'default.jpg' }}" 
+                                    alt="{{ $actor['name'] }}" class="w-full h-full object-cover">
                             </div>
+                            <p class="mt-2 text-sm text-center w-20 truncate">{{ $actor['name'] }}</p>
+                        </a>
                         @endforeach
+                    
                     </div>
                     
                     @if (count($cast) > 10)
@@ -110,38 +97,159 @@
                     @endif
                 </div>
             </div>
-            
-            <script>
-                document.addEventListener("DOMContentLoaded", function () {
-                    const castCarousel = document.getElementById("castCarousel");
-                    const prevBtn = document.getElementById("prevBtn");
-                    const nextBtn = document.getElementById("nextBtn");
-            
-                    if (castCarousel && prevBtn && nextBtn) {
-                        prevBtn.addEventListener("click", function () {
-                            castCarousel.scrollBy({ left: -200, behavior: "smooth" });
-                        });
-                        nextBtn.addEventListener("click", function () {
-                            castCarousel.scrollBy({ left: 200, behavior: "smooth" });
-                        });
-                    }
-                });
-            </script>
 
-            <!-- Reviews Section -->
-            {{-- <div class="mt-8">
-                <h2 class="text-2xl font-semibold">Reviews</h2>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
-                    @foreach ($reviews as $review)
-                        <div class="p-4 bg-gray-900 rounded-lg shadow-md">
-                            <h3 class="font-semibold">{{ $review['name'] }}</h3>
-                            <p class="text-sm text-gray-400">From {{ $review['location'] }}</p>
-                            <p class="mt-2">{{ $review['content'] }}</p>
-                            <p class="mt-2 text-yellow-400">{{ str_repeat('★', $review['rating']) }}</p>
+                        {{-- -------REVIEW FILM------------ --}}
+                        <div class="mt-8">
+                            <h2 class="text-2xl font-semibold">Reviews</h2>
+                            <div class="flex justify-end">
+                                <button onclick="toggleReviewForm()" class="mt-4 bg-red-600 px-4 py-2 text-white rounded">
+                                    Add Your Review
+                                </button>
+                            </div>
+                            <div class="flex justify-between items-center mt-4">
+                                <button id="prevReviewBtn" class="bg-gray-800 text-white p-2 rounded-full">&#9664;</button>
+                                <div id="reviews-container" class="flex gap-4 overflow-x-auto scrollbar-hide p-2">
+                                    {{-- Review items will be injected here --}}
+                                </div>
+                                <button id="nextReviewBtn" class="bg-gray-800 text-white p-2 rounded-full">&#9654;</button>
+                            </div>
                         </div>
-                    @endforeach
-                </div>
-            </div> --}}
-        </div>
+                        
+                        <div id="review-form" style="display: none;" class="mt-4 bg-gray-800 p-4 rounded shadow-lg relative">
+                            <button onclick="toggleReviewForm()" class="absolute top-2 right-2 bg-gray-700 text-white p-2 rounded-full">✖</button>
+                            <form id="review-submit-form" method="POST">
+                                @csrf
+                                <label for="rating" class="block text-white font-semibold">Rating:</label>
+                                <select name="rating" id="review-rating" class="w-full p-2 rounded bg-gray-900 text-white">
+                                    @for($i = 1; $i <= 5; $i++)
+                                        <option value="{{ $i }}">{{ $i }} ★</option>
+                                    @endfor
+                                </select>
+                            
+                                <label for="review" class="block text-white mt-4 font-semibold">Your Review:</label>
+                                <textarea name="review" id="review-text" class="w-full p-2 rounded bg-gray-900 text-white" required></textarea>
+                            
+                                <button type="submit" class="mt-2 w-full bg-green-600 py-2 rounded text-white">Submit Review</button>
+                            </form>
+                        </div>
+                        
+                        <script>
+                            document.addEventListener("DOMContentLoaded", function () {
+                                let reviewContainer = document.getElementById("reviews-container");
+                                let prevReviewBtn = document.getElementById("prevReviewBtn");
+                                let nextReviewBtn = document.getElementById("nextReviewBtn");
+                                
+                                prevReviewBtn.addEventListener("click", function() {
+                                reviewContainer.scrollBy({ left: -300, behavior: "smooth" });
+                                });
+
+                                nextReviewBtn.addEventListener("click", function() {
+                                reviewContainer.scrollBy({ left: 300, behavior: "smooth" });
+                            });
+
+                                function fetchReviews() {
+                                    fetch("{{ route('reviews.index', $movie['id']) }}")
+                                        .then(response => response.json())
+                                        .then(data => {
+                                            reviewContainer.innerHTML = "";
+                        
+                                            if (data.length > 0) {
+                                                data.forEach(review => {
+                                                    let userPhoto = review.user.photo ? review.user.photo : "/default-avatar.png"; // Default jika kosong
+                                                    let deleteButton = "";
+                        
+                                                    // Cek apakah user yang login adalah pemilik review
+                                                    @auth
+                                                        if (review.user_id === {{ auth()->id() }}) {
+                                                            deleteButton = `
+                                                                <button onclick="deleteReview(${review.id})" 
+                                                                    class="mt-2 bg-red-600 text-white px-3 py-1 rounded">
+                                                                    Delete
+                                                                </button>`;
+                                                        }
+                                                    @endauth
+                        
+                                                    reviewContainer.innerHTML += `
+                                                        <div class="bg-gray-900 p-4 rounded-lg shadow-md w-64 min-w-[250px]">
+                                                            <div class="flex items-center mb-2">
+                                                                <img src="${userPhoto}" alt="User Photo" class="w-10 h-10 rounded-full bg-gray-700">
+                                                                <p class="font-bold ml-3">${review.user.name}</p>
+                                                            </div>
+                                                            <p class="text-yellow-400 text-lg">${'★'.repeat(review.rating)}</p>
+                                                            <p class="mt-2">${review.review}</p>
+                                                            <small class="text-gray-500 block mt-2">${new Date(review.created_at).toLocaleString()}</small>
+                                                            ${deleteButton}
+                                                        </div>`;
+                                                });
+                                            } else {
+                                                reviewContainer.innerHTML = "<p class='text-gray-400'>No reviews yet. Be the first to review!</p>";
+                                            }
+                                        })
+                                        .catch(error => {
+                                            console.error("Error fetching reviews:", error);
+                                            reviewContainer.innerHTML = "<p class='text-red-500'>Error loading reviews.</p>";
+                                        });
+                                }
+                        
+                                fetchReviews();
+                        
+                                document.getElementById("review-submit-form").addEventListener("submit", function (event) {
+                                    event.preventDefault();
+                                    let formData = new FormData(this);
+                                    fetch("{{ route('reviews.store', $movie['id']) }}", {
+                                        method: "POST",
+                                        body: formData,
+                                        headers: { "X-CSRF-TOKEN": document.querySelector('input[name="_token"]').value }
+                                    })
+                                        .then(response => response.json())
+                                        .then(data => {
+                                            if (data.success) {
+                                                fetchReviews();
+                                                document.getElementById("review-text").value = "";
+                                                alert("Review added successfully!");
+                                            } else {
+                                                alert("Failed to add review.");
+                                            }
+                                        })
+                                        .catch(error => console.error("Error submitting review:", error));
+                                });
+                        
+                                //hapus repiew
+                                window.deleteReview = function (reviewId) {
+                                    if (!confirm("Are you sure you want to delete this review?")) return;
+                        
+                                    fetch("{{ route('reviews.destroy', '') }}/" + reviewId, {
+                                        method: "DELETE",
+                                        headers: {
+                                            "X-CSRF-TOKEN": document.querySelector('input[name="_token"]').value,
+                                            "Content-Type": "application/json"
+                                        }
+                                    })
+                                        .then(response => response.json())
+                                        .then(data => {
+                                            if (data.success) {
+                                                fetchReviews();
+                                                alert("Review deleted successfully!");
+                                            } else {
+                                                alert("Failed to delete review.");
+                                            }
+                                        })
+                                        .catch(error => console.error("Error deleting review:", error));
+                                };
+                            });
+                        
+                            function toggleReviewForm() {
+                                let form = document.getElementById("review-form");
+                                form.style.display = (form.style.display === "none" || form.style.display === "") ? "block" : "none";
+                            }
+                        </script>
+                        
+            
+
+        
+
+
+
+
     </div>
 </x-app-layout>

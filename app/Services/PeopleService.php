@@ -19,6 +19,7 @@ class PeopleService
         $response = Http::withToken($this->accessToken)
             ->get("https://api.themoviedb.org/3/person/{$personId}", [
                 'language' => 'en-US',
+                'append_to_response' => 'movie_credits',
             ]);
 
         if ($response->successful()) {
@@ -79,6 +80,7 @@ class PeopleService
             'error' => 'Failed to fetch cast from TMDb API. Status code: ' . $response->status(),
         ];
     }
+
 
 
 }
