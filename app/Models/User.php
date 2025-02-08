@@ -21,7 +21,7 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
-        'profile_photo_path',
+        'profile_picture',
     ];
 
     /**
@@ -49,8 +49,8 @@ class User extends Authenticatable
 
     public function getProfilePhotoUrlAttribute()
     {
-        return $this->profile_photo_path 
-            ? asset('storage/' . $this->profile_photo_path)
-            : asset('default-profile.png'); // Default foto jika user belum mengunggah
+        return $this->profile_picture 
+            ? asset('storage/' . $this->profile_picture)
+            : asset('default-profile.png');
     }
 }

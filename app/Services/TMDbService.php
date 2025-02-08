@@ -13,6 +13,24 @@ class TMDbService
         $this->apiKey = env('TMDB_API_KEY'); 
     }
 
+    public function getPopularMovies($page = 1)
+    {
+        $response = Http::get("https://api.themoviedb.org/3/movie/popular", [
+            'api_key' => $this->apiKey,
+            'language' => 'en-US',
+            'page' => $page,
+        ]);
+
+        if ($response->successful()) {
+            return $response->json();
+        }
+
+        return [
+            'error' => 'Failed to fetch popular movies from TMDb API. Status code: ' . $response->status(),
+        ];
+    }
+    
+    
     public function getTopRatedMovies($page = 1)
     {
         $response = Http::get("https://api.themoviedb.org/3/movie/top_rated", [
@@ -20,12 +38,23 @@ class TMDbService
             'language' => 'en-US',
             'page' => $page,  
         ]);
-
+    
         if ($response->successful()) {
-            return $response->json();
+            $data = $response->json();
+            return [
+                'page' => $data['page'] ?? 1,
+                'results' => $data['results'] ?? [], 
+                'total_pages' => $data['total_pages'] ?? 0,
+                'total_results' => $data['total_results'] ?? 0
+            ];
         }
-
-        return [];
+    
+        return [
+            'page' => 1,
+            'results' => [], 
+            'total_pages' => 0,
+            'total_results' => 0
+        ];
     }
     
 
@@ -57,6 +86,36 @@ class TMDbService
             'error' => 'Failed to search movies from TMDb API. Status code: ' . $response->status(),
         ];
     }
+
+    public function getFilteredMovies($page = 1, $sortBy = 'popularity.desc', $certificationCountry = null, $certification = null, $includeAdult = false)
+    {
+        $params = [
+            'api_key' => $this->apiKey,
+            'language' => 'en-US',
+            'page' => $page,
+            'sort_by' => $sortBy,
+            'include_adult' => $includeAdult ? 'true' : 'false',
+        ];
+    
+        if ($certificationCountry) {
+            $params['certification_country'] = $certificationCountry;
+        }
+    
+        if ($certification) {
+            $params['certification'] = $certification;
+        }
+    
+        $response = Http::get("https://api.themoviedb.org/3/discover/movie", $params);
+    
+        if ($response->successful()) {
+            return $response->json();
+        }
+    
+        return [
+            'error' => 'Failed to fetch filtered movies from TMDb API. Status code: ' . $response->status(),
+        ];
+    }
+
 
     public function getMoviesByGenre($genreId, $limit = 10)
     {

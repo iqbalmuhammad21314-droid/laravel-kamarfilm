@@ -34,7 +34,8 @@ class PeopleController extends Controller
         if (!$person || isset($person['error'])) {
             abort(404, $person['error'] ?? 'Person not found.');
         }
-    
+        
+        // dd($person);
         // Passing data ke view
         return view('people.detail', compact('person'));
     }
