@@ -1,7 +1,7 @@
 <x-app-layout>
     @section('title', 'Popular People')
 
-    <div class="container mx-auto p-4 text-white">
+    <div class="container mx-auto p-4 text-white bg-black">
         <h1 class="text-4xl font-semibold text-center mb-8">Popular People</h1>
         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
             @foreach ($people['results'] as $person)

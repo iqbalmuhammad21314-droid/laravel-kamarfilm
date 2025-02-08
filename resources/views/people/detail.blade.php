@@ -1,7 +1,7 @@
 <x-app-layout>
     @section('title', $person['name'] . ' - Actor Details')
 
-    <div class="container mx-auto p-4 text-white">
+    <div class="container mx-auto p-4 text-white bg-black">
         <h1 class="text-4xl font-semibold text-center mb-8">
             {{ $person['name'] }}
         </h1>

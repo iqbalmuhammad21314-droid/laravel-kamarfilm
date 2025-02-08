@@ -3,7 +3,7 @@
 
     <div class="py-12 bg-black text-white">
         {{-- -----------Trending movies------------- --}}
-        <div class="max-w-7xl mx-auto px-6 lg:px-8 pt-12">
+        <div class="max-w-7xl mx-auto px-2 lg:px-8 pt-1">
             <h2 class="text-3xl font-bold mb-6">Trending Now</h2>
             <div x-data="{ scrollAmount: 300 }" class="relative">
                 <div class="flex space-x-6 overflow-x-auto scrollbar-hide snap-x snap-mandatory" x-ref="scrollContainer">
