@@ -1,6 +1,7 @@
 <?php
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -21,4 +22,10 @@ class Movie extends Model
     {
         return $this->hasMany(Review::class);
     }
+
+    public function usersWhoSaved(): BelongsToMany
+    {
+        return $this->belongsToMany(User::class, 'movie_user_list')->withTimestamps();
+    }
+
 }

@@ -30,7 +30,8 @@ class ProfileController extends Controller
         $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|email|max:255',
-            'profile_picture' => 'nullable|image|mimes:jpg,jpeg,png,gif|max:2048', // Validasi file gambar
+            'phone_number' => 'required|string|max:15',
+            'profile_picture' => 'nullable|image|mimes:jpg,jpeg,png,gif|max:2048',
         ]);
 
         $user = $request->user();

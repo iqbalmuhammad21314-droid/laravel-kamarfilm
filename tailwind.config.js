@@ -14,12 +14,13 @@ export default {
         extend: {
             fontFamily: {
                 sans: ['Figtree', ...defaultTheme.fontFamily.sans],
+                backdropBlur: ['hover', 'focus'],
             },
         },
     },
 
     plugins: [
         forms,
-        scrollbarHide // Masukkan dalam array yang sama
+        scrollbarHide,
     ],
 };

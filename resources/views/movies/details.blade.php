@@ -23,6 +23,17 @@
                         class="mt-4 w-full bg-red-600 py-2 rounded text-white font-semibold">
                         Play Now
                     </button>
+
+                    <!-- Button Add to Watchlist -->
+                    {{-- @php
+                    $isInWatchlist = auth()->check() && auth()->user()->savedMovies()->where('movie_id', $movie['id'])->exists();
+                    @endphp
+                    <button data-movie-id="{{ $movie['id'] }}" 
+                    class="watchlist-btn mt-4 w-full {{ $isInWatchlist ? 'bg-gray-600' : 'bg-blue-600' }} py-2 rounded text-white font-semibold">
+                    <span class="watchlist-text">{{ $isInWatchlist ? 'In Watchlist' : 'Add to Watchlist' }}</span>
+                    </button> --}}
+
+                    
                     <!-- Modal Trailer -->
                     <div x-show="showTrailer" x-data="{ trailerSrc: 'https://www.youtube.com/embed/{{ $trailerKey }}' }"
                         class="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center p-4 z-50" x-cloak>
@@ -97,45 +108,42 @@
                     @endif
                 </div>
             </div>
-
-                        {{-- -------REVIEW FILM------------ --}}
-                        <div class="mt-8">
-                            <h2 class="text-2xl font-semibold">Reviews</h2>
-                            <div class="flex justify-end">
-                                <button onclick="toggleReviewForm()" class="mt-4 bg-red-600 px-4 py-2 text-white rounded">
-                                    Add Your Review
-                                </button>
-                            </div>
-                            <div class="flex justify-between items-center mt-4">
-                                <button id="prevReviewBtn" class="bg-gray-800 text-white p-2 rounded-full">&#9664;</button>
-                                <div id="reviews-container" class="flex gap-4 overflow-x-auto scrollbar-hide p-2">
-                                    {{-- Review items will be injected here --}}
-                                </div>
-                                <button id="nextReviewBtn" class="bg-gray-800 text-white p-2 rounded-full">&#9654;</button>
-                            </div>
-                        </div>
-                        
-                        <div id="review-form" style="display: none;" class="mt-4 bg-gray-800 p-4 rounded shadow-lg relative">
-                            <button onclick="toggleReviewForm()" class="absolute top-2 right-2 bg-gray-700 text-white p-2 rounded-full">✖</button>
-                            <form id="review-submit-form" method="POST">
-                                @csrf
-                                <label for="rating" class="block text-white font-semibold">Rating:</label>
-                                <select name="rating" id="review-rating" class="w-full p-2 rounded bg-gray-900 text-white">
-                                    @for($i = 1; $i <= 5; $i++)
-                                        <option value="{{ $i }}">{{ $i }} ★</option>
-                                    @endfor
-                                </select>
-                            
-                                <label for="review" class="block text-white mt-4 font-semibold">Your Review:</label>
-                                <textarea name="review" id="review-text" class="w-full p-2 rounded bg-gray-900 text-white" required></textarea>
-                            
-                                <button type="submit" class="mt-2 w-full bg-green-600 py-2 rounded text-white">Submit Review</button>
-                            </form>
-                        </div>
-                        
-                        <script>
-                            document.addEventListener("DOMContentLoaded", function () {
-                                let reviewContainer = document.getElementById("reviews-container");
+            {{-- -------REVIEW FILM------------ --}}
+            <div class="mt-8">
+                <h2 class="text-2xl font-semibold">Reviews</h2>
+                <div class="flex justify-end">
+                    <button onclick="toggleReviewForm()" class="mt-4 bg-red-600 px-4 py-2 text-white rounded">
+                        Add Your Review
+                    </button>
+                </div>
+                <div class="flex justify-between items-center mt-4">
+                    <button id="prevReviewBtn" class="bg-gray-800 text-white p-2 rounded-full">&#9664;</button>
+                    <div id="reviews-container" class="flex gap-4 overflow-x-auto scrollbar-hide p-2">
+                        {{-- Review items will be injected here --}}
+                    </div>
+                    <button id="nextReviewBtn" class="bg-gray-800 text-white p-2 rounded-full">&#9654;</button>
+                </div>
+            </div>
+            
+            <div id="review-form" style="display: none;" class="mt-4 bg-gray-800 p-4 rounded shadow-lg relative">
+                <button onclick="toggleReviewForm()" class="absolute top-2 right-2 bg-gray-700 text-white p-2 rounded-full">✖</button>
+                <form id="review-submit-form" method="POST">
+                    @csrf
+                    <label for="rating" class="block text-white font-semibold">Rating:</label>
+                    <select name="rating" id="review-rating" class="w-full p-2 rounded bg-gray-900 text-white">
+                        @for($i = 1; $i <= 5; $i++)
+                            <option value="{{ $i }}">{{ $i }} ★</option>
+                        @endfor
+                    </select>
+                        <label for="review" class="block text-white mt-4 font-semibold">Your Review:</label>
+                        <textarea name="review" id="review-text" class="w-full p-2 rounded bg-gray-900 text-white" required></textarea>
+                        <button type="submit" class="mt-2 w-full bg-green-600 py-2 rounded text-white">Submit Review</button>
+                    </form>
+                </div>
+                
+                <script>
+                    document.addEventListener("DOMContentLoaded", function () {
+                        let reviewContainer = document.getElementById("reviews-container");
                                 let prevReviewBtn = document.getElementById("prevReviewBtn");
                                 let nextReviewBtn = document.getElementById("nextReviewBtn");
                                 
@@ -242,14 +250,36 @@
                                 let form = document.getElementById("review-form");
                                 form.style.display = (form.style.display === "none" || form.style.display === "") ? "block" : "none";
                             }
-                        </script>
-                        
-            
 
-        
+                            document.addEventListener("DOMContentLoaded", function () {
+            document.querySelectorAll(".watchlist-btn").forEach(button => {
+                button.addEventListener("click", function () {
+                    let movieId = this.getAttribute("data-movie-id");
+                    let btnText = this.querySelector(".watchlist-text");
+                
+                    fetch("{{ url('/movies/save') }}", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "X-CSRF-TOKEN": "{{ csrf_token() }}"
+                        },
+                        body: JSON.stringify({ movie_id: movieId })
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        alert(data.message);
+                        if (data.success) {
+                            this.classList.remove("bg-blue-600");
+                            this.classList.add("bg-gray-600");
+                            btnText.innerText = "In Watchlist";
+                        }
+                    })
+                    .catch(error => console.error("Error:", error));
+                });
+            });
+        });
 
-
-
+        </script>
 
     </div>
 </x-app-layout>

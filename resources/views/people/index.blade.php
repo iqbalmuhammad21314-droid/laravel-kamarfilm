@@ -2,7 +2,7 @@
     @section('title', 'Popular People')
 
     <div class="container mx-auto p-4 bg-black text-white">
-        <h1 class="text-4xl font-bold text-center mb-8">Popular People</h1>
+        <h1 class="text-4xl font-bold text-center mb-8">Popular Actor</h1>
         
         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
             @foreach ($people['results'] as $person)

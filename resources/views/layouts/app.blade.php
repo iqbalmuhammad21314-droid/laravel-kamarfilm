@@ -33,5 +33,8 @@
                 {{ $slot }}
             </main>
         </div>
+
+        {{-- Tambahkan Footer di sini --}}
+        <x-footer />
     </body>
 </html>

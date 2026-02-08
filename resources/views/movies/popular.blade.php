@@ -107,7 +107,7 @@
 
 
         {{-- ---------------FITUR SIDE BAR FOR SORT AND SERCH--------------- --}}
-        <div x-data="{ openSidebar: false }" class="relative">
+        {{-- <div x-data="{ openSidebar: false }" class="relative">
             <button @click="openSidebar = true"
                 class="fixed top-20 left-5 z-50 bg-gray-700 text-white px-4 py-2 rounded-lg shadow-md">
                 ☰ Filter & Sort
@@ -119,6 +119,7 @@
                 x-cloak>
             </div>
 
+            
             <!-- Sidebar -->
             <div x-show="openSidebar"
                 class="fixed top-0 left-0 w-72 h-full bg-gray-900 text-white p-6 z-50 shadow-lg transform transition-transform duration-300 ease-in-out"
@@ -133,14 +134,7 @@
                 </button>
 
                 <h3 class="font-semibold text-lg mb-4">Filter & Sort</h3>
-
                 <form action="{{ route('movies.filter') }}" method="GET" class="space-y-4">
-                    <label class="block">
-                        <span class="text-gray-300">Search:</span>
-                        <input type="text" name="query" placeholder="Search movie..."
-                            class="mt-1 block w-full border rounded p-2 text-black">
-                    </label>
-
                     <label class="block">
                         <span class="text-gray-300">Country:</span>
                         <select name="certification_country" class="mt-1 block w-full border rounded p-2 text-black">
@@ -176,8 +170,7 @@
                 </form>
             </div>
         </div>
-        
-
+         --}}
 
         {{--------------Movies ----------------}}
         <div class="max-w-7xl mx-auto px-6 lg:px-8 pt-12">
